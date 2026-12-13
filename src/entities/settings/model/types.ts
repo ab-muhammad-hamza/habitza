@@ -6,6 +6,8 @@ export interface Settings {
 	isAnimationsEnabled: boolean;
 	hasSeenWelcome?: boolean;
 	hasSeenStorageInfo?: boolean;
+	habitView?: 'grid' | 'list';
+	collapsedHabitIds?: string[];
 	calendarView?: 'default' | 'compact';
 	calendarHighlightToday: boolean;
 	calendarShowDayNames: boolean;

@@ -231,6 +231,15 @@
 				"typeTitle": "Вид календаря"
 			},
 			"desc": "Внешний вид приложения",
+			"habitView": {
+				"desc": "Текущий: {{view}}",
+				"dialogs": {
+					"selectTitle": "Вид списка"
+				},
+				"grid": "Сетка",
+				"list": "Список",
+				"title": "Вид привычек"
+			},
 			"language": {
 				"desc": "Текущий: {{lang}}",
 				"dialogs": {

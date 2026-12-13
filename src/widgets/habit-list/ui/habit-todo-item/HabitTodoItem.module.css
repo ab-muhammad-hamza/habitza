@@ -1,0 +1,180 @@
+.todoCard {
+	overflow: hidden;
+	background-color: var(--bg-color-primary);
+	border-radius: var(--border-radius-secondary);
+}
+
+.taskRow {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 12px 14px;
+}
+
+.clickable {
+	cursor: pointer;
+}
+
+.checkBtn {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	color: var(--color-primary);
+	background-color: var(--habit-color-dark);
+	border: 2px solid var(--habit-color-soft);
+	border-radius: 8px;
+	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.checkBtn:active {
+	transform: scale(0.9);
+}
+
+.checked {
+	background-color: var(--habit-color-base);
+	border-color: var(--habit-color-base);
+}
+
+.iconBadge {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	color: var(--habit-color-base);
+	background-color: var(--habit-color-dark);
+	border-radius: var(--border-radius-tertiary);
+}
+
+.info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	transition: opacity 0.15s ease;
+}
+
+.titleDone {
+	text-decoration: line-through;
+	opacity: 0.55;
+}
+
+.meta {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--color-secondary);
+}
+
+.subCount {
+	padding: 1px 7px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--habit-color-base);
+	background-color: var(--habit-color-dark);
+	border-radius: 999px;
+}
+
+.subCountDone {
+	color: var(--color-primary);
+	background-color: var(--habit-color-base);
+}
+
+.expandBtn {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	color: var(--color-secondary);
+	background-color: var(--bg-color-secondary);
+	border-radius: var(--border-radius-tertiary);
+	transition: transform 0.2s ease, background-color 0.15s ease;
+}
+
+.expandBtn.collapsed {
+	transform: rotate(-90deg);
+}
+
+.subTasksWrapper {
+	overflow: hidden;
+}
+
+.subTasksList {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 14px 12px 26px;
+	margin-left: 26px;
+	border-top: 1px solid var(--bg-color-secondary);
+	border-left: 2px solid var(--habit-color-dark);
+}
+
+.subTaskRow {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	width: 100%;
+	padding: 7px 10px;
+	font-size: 0.92rem;
+	color: inherit;
+	text-align: left;
+	background-color: transparent;
+	border-radius: var(--border-radius-tertiary);
+	transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.subTaskRow:hover {
+	background-color: var(--bg-color-secondary);
+}
+
+.subTaskRow:active {
+	filter: brightness(0.92);
+}
+
+.subCheck {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	color: var(--color-primary);
+	background-color: var(--habit-color-dark);
+	border: 2px solid var(--habit-color-soft);
+	border-radius: 6px;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.subChecked {
+	background-color: var(--habit-color-base);
+	border-color: var(--habit-color-base);
+}
+
+.subTitle {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.subTaskDone {
+	opacity: 0.6;
+}
+
+.subTaskDone .subTitle {
+	text-decoration: line-through;
+}

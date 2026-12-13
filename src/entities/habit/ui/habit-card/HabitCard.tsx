@@ -1,11 +1,11 @@
 import styles from './HabitCard.module.css';
-import { type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import clsx from 'clsx';
 import type { Habit } from '../../model/types';
 import HabitHeader from '../habit-header/HabitHeader';
 import { type ColorVariants } from '@shared/lib/theme';
 
-interface HabitCardProps {
+interface HabitCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'content'> {
 	habit: Habit;
 	headerAction?: ReactNode;
 	colorVariants: ColorVariants;
@@ -23,7 +23,8 @@ function HabitCard(props: HabitCardProps) {
 		currentStreak,
 		content,
 		onClick,
-		onContextMenu
+		onContextMenu,
+		...rest
 	} = props;
 
 	// Dynamic colors as CSS variables
@@ -36,6 +37,7 @@ function HabitCard(props: HabitCardProps) {
 
 	return (
 		<div
+			{...rest}
 			style={style}
 			className={clsx('paletteItem', styles.habit)}
 			onClick={onClick}

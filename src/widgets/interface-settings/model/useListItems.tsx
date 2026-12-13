@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { FaFont, FaLanguage } from 'react-icons/fa6';
-import { FaMoon, FaSun } from 'react-icons/fa6';
+import { FaFont, FaLanguage, FaListCheck, FaMoon, FaSun, FaTableCellsLarge } from 'react-icons/fa6';
 import { FaMagic } from 'react-icons/fa';
 import useThemeActions from './useThemeActions';
 import useLangActions from './useLangActions';
+import useHabitViewActions from './useHabitViewActions';
 import { useSettingsStore } from '@entities/settings';
 import { languageMap } from '@shared/lib/i18n';
 import { useSystemMotion } from '@shared/lib/react';
@@ -20,8 +20,30 @@ function useListItems() {
 
 	const { themeActions } = useThemeActions();
 	const { langActions } = useLangActions();
+	const { habitViewActions } = useHabitViewActions();
+
+	const isListView = settings.habitView === 'list';
 
 	const listItems: ListItemProps[] = [
+		// habit view switcher
+		{
+			icon: isListView ? FaListCheck : FaTableCellsLarge,
+			iconProps: { color: '#58a6ff' },
+			title: t('menu.appearance.habitView.title'),
+			description: t('menu.appearance.habitView.desc', {
+				view: t(isListView ? 'menu.appearance.habitView.list' : 'menu.appearance.habitView.grid')
+			}),
+			onClick: (e) => {
+				const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+				openPopover({
+					title: t('menu.appearance.habitView.dialogs.selectTitle'),
+					actions: habitViewActions,
+					x: rect.left,
+					y: rect.bottom + 4
+				});
+			}
+		},
+
 		// theme switcher
 		{
 			icon: settings.theme === 'light'

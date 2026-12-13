@@ -18,7 +18,7 @@ function ContextMenu() {
 			if (e.key === 'Escape') close();
 		};
 
-		const onClickOutside = (e: MouseEvent) => {
+		const onClickOutside = (e: PointerEvent) => {
 			if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
 				close();
 			}
@@ -27,12 +27,12 @@ function ContextMenu() {
 		const onScroll = () => close();
 
 		window.addEventListener('keydown', onKeyDown);
-		window.addEventListener('mousedown', onClickOutside);
+		window.addEventListener('pointerdown', onClickOutside);
 		window.addEventListener('scroll', onScroll, true);
 
 		return () => {
 			window.removeEventListener('keydown', onKeyDown);
-			window.removeEventListener('mousedown', onClickOutside);
+			window.removeEventListener('pointerdown', onClickOutside);
 			window.removeEventListener('scroll', onScroll, true);
 		};
 	}, [content, close]);

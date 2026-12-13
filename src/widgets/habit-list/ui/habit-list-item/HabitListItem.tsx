@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
 import { getCardMotionProps } from '../../model/animations';
 import { useHabitActions } from '../../model/useHabitActions';
+import { useHabitLongPress } from '../../model/useHabitLongPress';
 import { getHabitStats } from '@widgets/habit-list/lib/getHabitStats';
 import { RestoreHabit } from '@features/restore-habit';
 import { UpdateHabitProgress } from '@features/update-habit-progress';
@@ -33,7 +34,23 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 	const habitStats = useMemo(() => getHabitStats(habit), [habit]);
 	const { openHabitContextMenu } = useHabitActions();
 
+	const handleOpenContextMenu = useCallback((cardElement: HTMLElement, x: number, y: number) => {
+		if (isArchive) return;
+		openHabitContextMenu({
+			habit,
+			habitStats,
+			colorVariants,
+			cardElement
+		}, x, y);
+	}, [isArchive, habit, habitStats, colorVariants, openHabitContextMenu]);
+
+	const { longPressBind, consumeLongPress, isLongPressedRef } = useHabitLongPress({
+		enabled: !isArchive,
+		onLongPress: handleOpenContextMenu
+	});
+
 	const handleClick = useCallback(() => {
+		if (consumeLongPress()) return;
 		if (isArchive) return;
 		navigate(getModalPath('SUB_HABITS'), {
 			state: {
@@ -42,18 +59,13 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 				date: formatDate(new Date())
 			}
 		});
-	}, [isArchive, habit, navigate]);
+	}, [consumeLongPress, isArchive, habit, navigate]);
 
 	const handleContextMenu = useCallback((e: React.MouseEvent) => {
 		e.preventDefault();
-		if (isArchive) return;
-		openHabitContextMenu({
-			habit,
-			habitStats,
-			colorVariants,
-			cardElement: e.currentTarget as HTMLElement
-		}, e.clientX, e.clientY);
-	}, [isArchive, habit, habitStats, colorVariants, openHabitContextMenu]);
+		if (isLongPressedRef.current) return;
+		handleOpenContextMenu(e.currentTarget as HTMLElement, e.clientX, e.clientY);
+	}, [handleOpenContextMenu, isLongPressedRef]);
 
 	const headerAction = isArchive
 		? <RestoreHabit habitId={habit.id} />
@@ -85,6 +97,7 @@ const HabitListItem = memo((props: HabitListItemProps) => {
 			{...getCardMotionProps(index)}
 		>
 			<HabitCard
+				{...longPressBind()}
 				habit={habit}
 				headerAction={headerAction}
 				colorVariants={colorVariants}

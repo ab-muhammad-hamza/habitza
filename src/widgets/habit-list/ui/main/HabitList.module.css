@@ -31,3 +31,11 @@
 		grid-template-columns: repeat(4, 1fr);
 	}
 }
+
+.habitList.isList {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: 680px;
+	margin: 0 auto;
+}

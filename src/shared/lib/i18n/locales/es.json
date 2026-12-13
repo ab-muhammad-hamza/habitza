@@ -231,6 +231,15 @@
 				"typeTitle": ""
 			},
 			"desc": "",
+			"habitView": {
+				"desc": "",
+				"dialogs": {
+					"selectTitle": ""
+				},
+				"grid": "",
+				"list": "",
+				"title": ""
+			},
 			"language": {
 				"desc": "",
 				"dialogs": {

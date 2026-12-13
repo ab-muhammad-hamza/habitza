@@ -231,6 +231,15 @@
 				"typeTitle": "紧凑日历视图"
 			},
 			"desc": "自定义应用外观",
+			"habitView": {
+				"desc": "当前：{{view}}",
+				"dialogs": {
+					"selectTitle": "选择视图"
+				},
+				"grid": "网格",
+				"list": "列表",
+				"title": "习惯视图"
+			},
 			"language": {
 				"desc": "当前：{{lang}}",
 				"dialogs": {

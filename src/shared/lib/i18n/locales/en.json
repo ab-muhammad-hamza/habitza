@@ -237,6 +237,15 @@
 				"typeTitle": "Compact calendar view"
 			},
 			"desc": "Customize the app's look",
+			"habitView": {
+				"desc": "Current: {{view}}",
+				"dialogs": {
+					"selectTitle": "Select view"
+				},
+				"grid": "Grid",
+				"list": "List",
+				"title": "Habit view"
+			},
 			"language": {
 				"desc": "Current: {{lang}}",
 				"dialogs": {
