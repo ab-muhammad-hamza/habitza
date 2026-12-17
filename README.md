@@ -21,5 +21,3 @@
 - **Offline-first PWA**: Everything lives in your browser/indexedDB; installable, no account needed
 - **Habit journal**: Attach notes/diary entries to any habit (migrated to a standalone system)
 - **Minimalist UI**: Clean, card-based layout with compact or default inline calendar views
-
-<!-- Zapid automatic deployment verification. -->
